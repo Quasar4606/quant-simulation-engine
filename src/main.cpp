@@ -1,7 +1,13 @@
 #include <iostream>
-#include <qse/math/math.hpp>
+#include <qse/random/random.hpp>
 
 int main() {
-    std::cout << qse::math::square(5.0) << '\n';    
-    return 0;
+    qse::random::RandomEngine rng(42);
+
+    try {
+        std::cout << rng.normal(0.0, -2.0) << '\n';
+    }
+    catch (const std::invalid_argument& e) {
+        std::cout << "Caught error: " << e.what() << '\n';
+    }
 }

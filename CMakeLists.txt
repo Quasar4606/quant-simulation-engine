@@ -11,6 +11,7 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 
 add_library(qse_core STATIC
     src/math/math.cpp
+    src/random/random.cpp
 )
 
 target_include_directories(qse_core
