@@ -1,6 +1,7 @@
 #include <iostream>
+#include <qse/math/math.hpp>
 
 int main() {
-    std::cout << "Quant Simulation Engine\n";
+    std::cout << qse::math::square(5.0) << '\n';    
     return 0;
 }
