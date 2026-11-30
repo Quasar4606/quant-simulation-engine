@@ -2,8 +2,6 @@
 
 #include <cstdint>
 #include <random> 
-#include <stdexcept>
-#include <cmath>
 
 namespace qse::random {
     class RandomEngine {

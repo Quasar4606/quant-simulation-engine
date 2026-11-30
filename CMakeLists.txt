@@ -12,6 +12,9 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 add_library(qse_core STATIC
     src/math/math.cpp
     src/random/random.cpp
+    src/distributions/bernoulli.cpp
+    src/distributions/uniform.cpp
+    src/distributions/normal.cpp
 )
 
 target_include_directories(qse_core

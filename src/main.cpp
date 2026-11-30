@@ -1,13 +1,14 @@
 #include <iostream>
+
 #include <qse/random/random.hpp>
+#include <qse/distributions/normal.hpp>
 
 int main() {
     qse::random::RandomEngine rng(42);
 
-    try {
-        std::cout << rng.normal(0.0, -2.0) << '\n';
-    }
-    catch (const std::invalid_argument& e) {
-        std::cout << "Caught error: " << e.what() << '\n';
+    qse::distributions::NormalDistribution dist(5.0, 0.0);
+
+    for (int i = 0; i < 10; i++) {
+        std::cout << dist.sample(rng) << '\n';
     }
 }
