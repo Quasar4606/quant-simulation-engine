@@ -10,6 +10,6 @@ namespace qse::distributions {
     public:
         explicit UniformDistribution(double min, double max);
         double sample(qse::random::RandomEngine &rng);
-
+        
     };
 }
