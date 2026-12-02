@@ -15,6 +15,7 @@ add_library(qse_core STATIC
     src/distributions/bernoulli.cpp
     src/distributions/uniform.cpp
     src/distributions/normal.cpp
+    src/statistics/normal_quantile.cpp
 )
 
 target_include_directories(qse_core
