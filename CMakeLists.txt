@@ -39,3 +39,15 @@ target_compile_options(qse PRIVATE
     -Wextra
     -Wpedantic
 )
+
+add_executable(probability_estimation
+    examples/probability_estimation.cpp
+)
+
+target_link_libraries(probability_estimation PRIVATE qse_core)
+
+include(CTest)
+
+if(BUILD_TESTING)
+    add_subdirectory(tests)
+endif()
