@@ -27,3 +27,7 @@ add_test(NAME integration_tests COMMAND test_integration)
 add_executable(test_variance_reduction test_variance_reduction.cpp)
 target_link_libraries(test_variance_reduction PRIVATE qse_core)
 add_test(NAME variance_reduction_tests COMMAND test_variance_reduction)
+
+add_executable(test_control_variates test_control_variates.cpp)
+target_link_libraries(test_control_variates PRIVATE qse_core)
+add_test(NAME control_variates_tests COMMAND test_control_variates)
