@@ -11,7 +11,8 @@ namespace qse::distributions {
         }
     }
 
-    double UniformDistribution::sample(qse::random::RandomEngine &rng){
-        return rng.uniform(min, max);
+    double UniformDistribution::sample(qse::random::RandomEngine &rng) const{
+        std::uniform_real_distribution<double> dist(min, max);
+        return dist(rng.get_engine());
     }
 }

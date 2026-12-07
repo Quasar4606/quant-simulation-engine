@@ -9,7 +9,7 @@ namespace qse::distributions {
     
     public:
         explicit NormalDistribution(double mean, double stddev);
-        double sample(qse::random::RandomEngine &rng);
+        double sample(qse::random::RandomEngine &rng) const;
 
     };
 }

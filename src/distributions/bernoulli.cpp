@@ -11,7 +11,8 @@ namespace qse::distributions{
         }
     }
     
-    bool BernoulliDistribution::sample(qse::random::RandomEngine &rng){
-        return rng.uniform(0.0, 1.0) < probability;
+    bool BernoulliDistribution::sample(qse::random::RandomEngine &rng) const {
+        std::bernoulli_distribution dist(probability);
+        return dist(rng.get_engine());
     }
 }

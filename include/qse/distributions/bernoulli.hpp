@@ -9,7 +9,7 @@ namespace qse::distributions{
     
     public:
         explicit BernoulliDistribution(double p);
-        bool sample(qse::random::RandomEngine &rng);
+        bool sample(qse::random::RandomEngine &rng) const;
     };
 
 }

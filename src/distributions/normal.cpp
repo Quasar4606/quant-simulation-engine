@@ -11,7 +11,9 @@ namespace qse::distributions {
         }
     }
 
-    double NormalDistribution::sample(qse::random::RandomEngine &rng){
-        return rng.normal(mean, stddev);
+    double NormalDistribution::sample(qse::random::RandomEngine &rng) const{
+        if(stddev == 0) return mean;
+        std::normal_distribution<double> dist(mean, stddev);
+        return dist(rng.get_engine());
     }
 }
