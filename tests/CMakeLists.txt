@@ -31,3 +31,15 @@ add_test(NAME variance_reduction_tests COMMAND test_variance_reduction)
 add_executable(test_control_variates test_control_variates.cpp)
 target_link_libraries(test_control_variates PRIVATE qse_core)
 add_test(NAME control_variates_tests COMMAND test_control_variates)
+
+add_executable(test_brownian_motion test_brownian_motion.cpp)
+target_link_libraries(test_brownian_motion PRIVATE qse_core)
+add_test(NAME brownian_motion_tests COMMAND test_brownian_motion)
+
+add_executable(test_geometric_brownian_motion test_geometric_brownian_motion.cpp)
+target_link_libraries(test_geometric_brownian_motion PRIVATE qse_core)
+add_test(NAME geometric_brownian_motion_tests COMMAND test_geometric_brownian_motion)
+
+add_executable(european_option_pricer_tests test_european_option_pricer.cpp)
+target_link_libraries(european_option_pricer_tests PRIVATE qse_core)
+add_test(NAME european_option_pricer_tests COMMAND european_option_pricer_tests)

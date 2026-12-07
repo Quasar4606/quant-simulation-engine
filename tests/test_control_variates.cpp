@@ -2,6 +2,7 @@
 #include <qse/random/random.hpp>
 #include <qse/variance_reduction/control_variates.hpp>
 #include <qse/simulation/monte_carlo.hpp>
+#include <qse/distributions/uniform.hpp>
 
 #include <cassert>
 #include <cmath>
@@ -20,7 +21,8 @@ int main() {
     qse::random::RandomEngine rng(42);
 
     auto experiment = [&]() {
-        double u = rng.uniform(0.0, 1.0);
+        qse::distributions::UniformDistribution uniform(0.0, 1.0);
+        double u = uniform.sample(rng);
         return std::pair<double, double>{std::exp(u), u};
     };
 
@@ -37,7 +39,8 @@ int main() {
     qse::random::RandomEngine rng_standard(42);
 
     auto ordinary_experiment = [&]() {
-        double u = rng_standard.uniform(0.0, 1.0);
+        qse::distributions::UniformDistribution uniform(0.0, 1.0);
+        double u = uniform.sample(rng);
         return std::exp(u);
     };
 

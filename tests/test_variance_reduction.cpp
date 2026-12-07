@@ -2,6 +2,7 @@
 #include <qse/random/random.hpp>
 #include <qse/simulation/monte_carlo.hpp>
 #include <qse/variance_reduction/antithetic.hpp>
+#include <qse/distributions/uniform.hpp>
 
 #include <iostream>
 #include <cmath>
@@ -28,7 +29,9 @@ int main() {
 
     // Generate standard uniform samples
     auto standard_sampler = [](auto& rng) {
-        return rng.uniform(0.0, 1.0);
+        qse::distributions::UniformDistribution uniform(0.0, 1.0);
+        double u = uniform.sample(rng);
+        return u;
     };
 
     // Standard Monte Carlo: 2N evaluations
@@ -42,7 +45,8 @@ int main() {
 
     // Antithetic sampler
     auto antithetic_sampler = [](auto& rng) {
-        double u = rng.uniform(0.0, 1.0);
+        qse::distributions::UniformDistribution uniform(0.0, 1.0);
+        double u = uniform.sample(rng);
         return std::pair{u, 1.0 - u};
     };
 

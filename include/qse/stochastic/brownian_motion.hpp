@@ -13,7 +13,7 @@ namespace qse::stochastic {
         std::size_t steps;
 
     public:
-        explicit BrownianMotion(double total_time, std::size_t steps);
+        BrownianMotion(double total_time, std::size_t steps);
 
         std::vector<double> simulate(qse::random::RandomEngine &rng) const;
         

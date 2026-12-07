@@ -16,6 +16,9 @@ add_library(qse_core STATIC
     src/distributions/uniform.cpp
     src/distributions/normal.cpp
     src/statistics/normal_quantile.cpp
+    src/stochastic/brownian_motion.cpp
+    src/stochastic/geometric_brownian_motion.cpp
+    src/pricing/european_option_pricer.cpp
 )
 
 target_include_directories(qse_core

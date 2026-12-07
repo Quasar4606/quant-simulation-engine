@@ -15,14 +15,14 @@ namespace qse::stochastic {
     } 
 
     std::vector<double> BrownianMotion::simulate(qse::random::RandomEngine &rng) const{
-        std::vector<double> W(steps+1, 0.0);
+        std::vector<double> path(steps+1, 0.0);
         double dt = total_time / static_cast<double>(steps);
         double sqrt_dt = std::sqrt(dt);
         qse::distributions::NormalDistribution standard_normal(0.0, 1.0);
         for(std::size_t i = 1;i<=steps;i++){
             double z = standard_normal.sample(rng);
-            W[i] = W[i-1] + sqrt_dt * z;
+            path[i] = path[i-1] + sqrt_dt * z;
         }
-        return W;
+        return path;
     }
 }
