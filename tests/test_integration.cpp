@@ -1,4 +1,3 @@
-
 #include <qse/integration/monte_carlo_integrator.hpp>
 
 #include <iostream>

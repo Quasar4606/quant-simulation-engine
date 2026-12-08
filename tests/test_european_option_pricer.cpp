@@ -1,4 +1,3 @@
-
 #include <qse/pricing/european_option_pricer.hpp>
 #include <qse/pricing/option_type.hpp>
 #include <qse/random/random.hpp>

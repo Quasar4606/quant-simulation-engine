@@ -43,3 +43,11 @@ add_test(NAME geometric_brownian_motion_tests COMMAND test_geometric_brownian_mo
 add_executable(european_option_pricer_tests test_european_option_pricer.cpp)
 target_link_libraries(european_option_pricer_tests PRIVATE qse_core)
 add_test(NAME european_option_pricer_tests COMMAND european_option_pricer_tests)
+
+add_executable(test_random test_random.cpp)
+target_link_libraries(test_random PRIVATE qse_core)
+add_test(NAME RandomTests COMMAND test_random)
+
+add_executable(test_distribution test_distribution.cpp)
+target_link_libraries(test_distribution PRIVATE qse_core)
+add_test(NAME DistributionTests COMMAND test_distribution)

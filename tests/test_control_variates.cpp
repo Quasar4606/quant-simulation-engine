@@ -1,4 +1,3 @@
-
 #include <qse/random/random.hpp>
 #include <qse/variance_reduction/control_variates.hpp>
 #include <qse/simulation/monte_carlo.hpp>
@@ -40,7 +39,7 @@ int main() {
 
     auto ordinary_experiment = [&]() {
         qse::distributions::UniformDistribution uniform(0.0, 1.0);
-        double u = uniform.sample(rng);
+        double u = uniform.sample(rng_standard);
         return std::exp(u);
     };
 
@@ -50,7 +49,13 @@ int main() {
         pilot_trials + main_trials, ordinary_experiment
     );
 
-    assert(result.variance < standard_result.variance);
+    double control_estimator_variance =
+    result.variance / main_trials;
+
+    double standard_estimator_variance =
+    standard_result.variance / (pilot_trials + main_trials);
+
+    assert(control_estimator_variance < standard_estimator_variance);
 
     // Test 3: Invalid sample counts
     bool invalid_trials_caught = false;

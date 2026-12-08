@@ -1,4 +1,3 @@
-
 #include <qse/stochastic/geometric_brownian_motion.hpp>
 #include <qse/random/random.hpp>
 #include <qse/simulation/monte_carlo.hpp>

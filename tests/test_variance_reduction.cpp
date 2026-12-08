@@ -1,4 +1,3 @@
-
 #include <qse/random/random.hpp>
 #include <qse/simulation/monte_carlo.hpp>
 #include <qse/variance_reduction/antithetic.hpp>

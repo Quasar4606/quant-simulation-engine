@@ -10,7 +10,6 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
 add_library(qse_core STATIC
-    src/math/math.cpp
     src/random/random.cpp
     src/distributions/bernoulli.cpp
     src/distributions/uniform.cpp
@@ -31,23 +30,54 @@ target_compile_options(qse_core PRIVATE
     -Wpedantic
 )
 
-add_executable(qse
-    src/main.cpp
-)
-
-target_link_libraries(qse PRIVATE qse_core)
-
-target_compile_options(qse PRIVATE
-    -Wall
-    -Wextra
-    -Wpedantic
-)
-
+#Examples
 add_executable(probability_estimation examples/probability_estimation.cpp)
 target_link_libraries(probability_estimation PRIVATE qse_core)
 
+add_executable(basic_monte_carlo examples/basic_monte_carlo.cpp)
+target_link_libraries(basic_monte_carlo PRIVATE qse_core)
+
+add_executable(numerical_integration examples/numerical_integration.cpp)
+target_link_libraries(numerical_integration PRIVATE qse_core)
+
+add_executable(antithetic_variates examples/antithetic_variates.cpp)
+target_link_libraries(antithetic_variates PRIVATE qse_core)
+
 add_executable(control_variates examples/control_variates.cpp)
 target_link_libraries(control_variates PRIVATE qse_core)
+
+add_executable(brownian_motion examples/brownian_motion.cpp)
+target_link_libraries(brownian_motion PRIVATE qse_core)
+
+add_executable(geometric_brownian_motion examples/geometric_brownian_motion.cpp)
+target_link_libraries(geometric_brownian_motion PRIVATE qse_core)
+
+add_executable(option_pricing examples/option_pricing.cpp)
+target_link_libraries(option_pricing PRIVATE qse_core)
+
+option(BUILD_BENCHMARKS "Build performance benchmarks" OFF)
+
+if(BUILD_BENCHMARKS)
+    add_executable(benchmark_monte_carlo
+        benchmarks/benchmark_monte_carlo.cpp
+    )
+    target_link_libraries(benchmark_monte_carlo PRIVATE qse_core)
+    
+    add_executable(benchmark_variance_reduction
+        benchmarks/benchmark_variance_reduction.cpp
+    )
+    target_link_libraries(benchmark_variance_reduction PRIVATE qse_core)
+
+    add_executable(benchmark_control_variates
+        benchmarks/benchmark_control_variates.cpp
+    )
+    target_link_libraries(benchmark_control_variates PRIVATE qse_core)
+
+    add_executable(benchmark_option_pricing
+        benchmarks/benchmark_option_pricing.cpp
+    )
+    target_link_libraries(benchmark_option_pricing PRIVATE qse_core)
+endif()
 
 include(CTest)
 
